@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan & Credit Tracker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      background: #ecf0f1;
+      padding: 1rem;
+      margin: 1rem;
+      border-radius: 8px;
+    }
+    .summary div {
+      flex: 1 1 30%;
+      margin: 0.5rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .account-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1rem;
+    }
+    .account-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 1rem;
+      padding: 1rem;
+      width: 300px;
+    }
+    .account-card h3 {
+      margin-top: 0;
+      color: #2980b9;
+    }
+    .account-card p {
+      margin: 0.5rem 0;
+    }
+    .add-account {
+      margin: 1rem;
+      text-align: center;
+    }
+    input, button {
+      padding: 0.5rem;
+      margin: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #2980b9;
+      color: white;
+      cursor: pointer;
+    }
+    @media (max-width: 600px) {
+      .summary div, .account-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Loan & Credit Tracker</h1>
+  </header>
+
+  <section class="summary" id="summary">
+    <div><strong>Total Monthly EMI:</strong> ₹<span id="totalEmi">0</span></div>
+    <div><strong>Total Pending Amount:</strong> ₹<span id="totalPending">0</span></div>
+    <div><strongTotal EMIs Paid:</strong> <span id="totalPaidEmis">0</span></div>
+  </section>
+
+  <section class="add-account">
+    <input type="text" id="name" placeholder="Account Name" />
+    <input type="number" id="emi" placeholder="Monthly EMI" />
+    <input type="number" id="pending" placeholder="Pending Amount" />
+    <input type="number" id="paidEmis" placeholder="EMIs Paid" />
+    <input type="number" id="paidAmount" placeholder="Amount Paid" />
+    <input type="number" id="pendingWithInterest" placeholder="Pending + Interest" />
+    <input type="number" id="pendingWithoutInterest" placeholder="Pending - Interest" />
+    <button onclick="addAccount()">Add Account</button>
+  </section>
+
+  <section class="account-list" id="accountList"></section>
+
+  <script>
+    let totalEmi = 0, totalPending = 0, totalPaidEmis = 0;
+
+    function addAccount() {
+      const name = document.getElementById('name').value;
+      const emi = parseFloat(document.getElementById('emi').value);
+      const pending = parseFloat(document.getElementById('pending').value);
+      const paidEmis = parseInt(document.getElementById('paidEmis').value);
+      const paidAmount = parseFloat(document.getElementById('paidAmount').value);
+      const pendingWithInterest = parseFloat(document.getElementById('pendingWithInterest').value);
+      const pendingWithoutInterest = parseFloat(document.getElementById('pendingWithoutInterest').value);
+
+      const card = document.createElement('div');
+      card.className = 'account-card';
+      card.innerHTML = `
+        <h3>${name}</h3>
+        <p><strong>Monthly EMI:</strong> ₹${emi}</p>
+        <p><strong>Total Pending:</strong> ₹${pending}</p>
+        <p><strongEMIs Paid:</strong> ${paidEmis}</p>
+        <p><strongAmount Paid:</strong> ₹${paidAmount}</p>
+        <p><strongPending + Interest:</strong> ₹${pendingWithInterest}</p>
+        <p><strongPending - Interest:</strong> ₹${pendingWithoutInterest}</p>
+      `;
+      document.getElementById('accountList').appendChild(card);
+
+      totalEmi += emi;
+      totalPending += pending;
+      totalPaidEmis += paidEmis;
+
+      document.getElementById('totalEmi').textContent = totalEmi.toFixed(2);
+      document.getElementById('totalPending').textContent = totalPending.toFixed(2);
+      document.getElementById('totalPaidEmis').textContent = totalPaidEmis;
+    }
+  </script>
+</body>
+</html>
